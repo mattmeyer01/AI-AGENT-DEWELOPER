@@ -26,6 +26,13 @@ MAX_RECORDS = 15000  # na kafel i warstwe; gesciej bywa tylko w miastach
 TILE_TTL_DAYS = 30
 KEEP_MONTHS = 36  # starszych transakcji nie trzymamy
 LAYERS = ("dzialki", "lokale", "budynki")
+# Pola nieobowiazkowe (np. przeznaczenie w planie) serwer oddaje tylko wtedy, gdy sa wymienione z nazwy.
+_COMMON = "gid,TRAN_LOKALNY_ID_IIP,TRAN_RODZAJ_TRANS,TRAN_CENA_BRUTTO,DOK_DATA,NIER_RODZAJ,NIER_UDZIAL"
+PROPERTIES = {
+    "dzialki": _COMMON + ",DZI_ID_DZIALKI,DZI_PRZEZN_WMPZP,DZI_POW_EWID",
+    "lokale": _COMMON + ",LOK_FUNKCJA,LOK_POW_UZYT",
+    "budynki": _COMMON + ",BUD_RODZAJ,BUD_POW_UZYT",
+}
 
 BUILDABLE = ("budownictwoMieszkanioweJednorodzinne", "decyzjaWarunkiZabudowy")
 GRUNT_AREA = (400, 5000)  # m2 lacznie w transakcji
@@ -79,7 +86,7 @@ def fetch_page(layer: str, tile, start: int, timeout=180) -> str:
     s, w, n, e = tile_bbox(tile)
     query = urllib.parse.urlencode({
         "SERVICE": "WFS", "VERSION": "2.0.0", "REQUEST": "GetFeature", "TYPENAMES": f"ms:{layer}",
-        "COUNT": PAGE, "STARTINDEX": start, "PROPERTYNAME": "gid",  # bez geometrii; atrybuty i tak przychodza wszystkie
+        "COUNT": PAGE, "STARTINDEX": start, "PROPERTYNAME": PROPERTIES[layer],  # bez geometrii
         "BBOX": f"{s:.5f},{w:.5f},{n:.5f},{e:.5f},urn:ogc:def:crs:EPSG::4326",  # kolejnosc: szerokosc, dlugosc
     })
     for attempt in (1, 2, 3):
