@@ -438,7 +438,7 @@ def run(a) -> int:
             limit = cena_max(z, price_m2, optimistic_units(r["powierzchnia"]), z["koszt_budowy_m2_optym"])
             worth.append((float(r["cena"]) / limit, r))
     worth = [r for _, r in sorted(worth, key=lambda x: x[0])]
-    ai_results = {r["id"]: c for r in worth if (c := opis_ai.cached(con, r))}
+    ai_results = {r["id"]: c for r in rows if (c := opis_ai.cached(con, r))}  # takze oceny spoza biezacej selekcji
     pending = [r for r in worth if r["id"] not in ai_results]
     client = None if a.bez_ai else opis_ai.make_client()
     if client is None:
