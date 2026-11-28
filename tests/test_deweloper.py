@@ -119,6 +119,7 @@ def test_description_flags_reject():
 
 def test_rcn_price_wins_over_assumption_only_with_enough_transactions():
     assert d.sale_price(ad(rcn_dom_m2=8000, rcn_n_dom=5), Z) == (8000, "RCN")
+    assert d.sale_price(ad(rcn_dom_m2=15000, rcn_n_dom=9), Z) == (9000, "RCN obciete do limitu")
     assert d.sale_price(ad(rcn_dom_m2=8000, rcn_n_dom=2), Z) == (7018, "zalozenie dla powiatu")
     assert d.sale_price(ad(powiat="grodziski"), Z) == (None, "")
 
@@ -254,3 +255,10 @@ def test_read_listing_returns_none_on_refusal():
 
     client = type("C", (), {"beta": type("B", (), {"messages": Messages()})()})()
     assert opis_ai.read_listing(client, ad(opis="x")) is None
+
+
+def test_borderline_price_stays_open_instead_of_rejected():
+    out = d.assess(ad(cena=135_000, cena_m2=135), ai(), Z, {}, TODAY)  # miesci sie tylko przy tanszej budowie
+    assert out["spelnia_prog"] == "do sprawdzenia" and "koszcie budowy 3500" in out["powod"]
+    big = d.assess(ad(cena=350_000, powierzchnia=2276, cena_m2=154), None, Z, {}, TODAY)  # opis nieprzeczytany
+    assert big["spelnia_prog"] == "do sprawdzenia" and "4 lokalach" in big["powod"]

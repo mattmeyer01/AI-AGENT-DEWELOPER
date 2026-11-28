@@ -29,6 +29,8 @@ Gdy opis nie przesądza liczby lokali, agent jej nie zgaduje: kolumna `liczba_lo
 
 - **Położenie transakcji RCN jest przybliżone.** Usługa oddaje dane bez współrzędnych, więc okolica to kwadrat ok. 10 × 10 km wokół działki (9 kafli), a nie dokładny promień.
 - **`rcn_dom_m2` to głównie lokale.** Segmenty bliźniaków sprzedawane jako odrębne lokale trafiają do warstwy lokali, ale w miastach są tam też duże mieszkania w blokach. Warstwa budynków prawie nie ma powierzchni użytkowej, więc wnosi niewiele.
+- **RCN nie odróżnia mieszkań w blokach od lokali w bliźniakach.** Blisko miast mediana jest przez to zawyżona, dlatego cena sprzedaży z RCN jest obcinana do `cena_sprzedazy_m2_limit` (9000 zł/m²); kolumna `zrodlo_ceny` pokazuje wtedy „RCN obciete do limitu”.
+- **Granica opłacalności.** Działka, która spełnia próg dopiero przy tańszej budowie (3500 zł/m²) albo przy większej liczbie lokali, niż wynika z danych, dostaje `do sprawdzenia`, a nie `nie`.
 - **Cena sprzedaży z RCN jest używana od 5 transakcji w okolicy.** Poniżej tego progu agent bierze cenę z `zalozenia.json` dla powiatu. Wpisany jest tylko powiat miński (7018 zł/m² z briefu); w pozostałych powiatach bez danych RCN działka dostaje `do sprawdzenia`.
 - **Plan ogólny gminy** nie jest pobierany automatycznie. Kolumna `gmina_ma_plan_ogolny` wypełnia się z pliku `plany_ogolne.json`, który trzeba uzupełnić ręcznie po sprawdzeniu w BIP.
 - **Ocena opiera się na treści ogłoszenia.** Zapisy planu, datę WZ, dojazd i księgę wieczystą trzeba potwierdzić w gminie i u notariusza.

@@ -147,6 +147,9 @@ def units_from_ai(ai: dict, area: float):
 def sale_price(row: dict, z: dict):
     """(cena sprzedazy lokalu brutto za m2, zrodlo) - z RCN, a gdy tam za malo transakcji, z zalozen dla powiatu."""
     if row.get("rcn_dom_m2") and (row.get("rcn_n_dom") or 0) >= z["rcn_min_transakcji_domow"]:
+        cap = z.get("cena_sprzedazy_m2_limit")
+        if cap and row["rcn_dom_m2"] > cap:  # w RCN przewazaja mieszkania - w miescie zawyzaja wycene lokalu w blizniaku
+            return cap, "RCN obciete do limitu"
         return row["rcn_dom_m2"], "RCN"
     assumed = z["cena_sprzedazy_m2_wg_powiatu"].get(row.get("powiat") or "")
     return (assumed, "zalozenie dla powiatu") if assumed else (None, "")
@@ -219,8 +222,16 @@ def assess(row: dict, ai, z: dict, plany: dict, today: date) -> dict:
         out["cena_max_optym"] = round(cena_max(z, price_m2, priced_units, z["koszt_budowy_m2_optym"]))
         out["zysk_proc"] = round(zysk_proc(z, float(cena), price_m2, priced_units, z["koszt_budowy_m2"]), 1)
         profitable = out["zysk_proc"] >= z["prog_zysku"] * 100
+        # Najlepszy realny wariant: tanszy koszt budowy i - gdy liczba lokali jest nieznana - tyle, ile zmiesci dzialka.
+        best_units = priced_units if units else max(priced_units, optimistic_units(area))
+        fits_best = float(cena) <= cena_max(z, price_m2, best_units, z["koszt_budowy_m2_optym"])
+        if not profitable and fits_best:
+            if float(cena) <= out["cena_max_optym"]:
+                unknown.append(f"prog zysku dopiero przy koszcie budowy {z['koszt_budowy_m2_optym']} zl/m2")
+            else:
+                unknown.append(f"cena miesci sie dopiero przy {best_units} lokalach")
     else:
-        profitable = None
+        profitable, fits_best = None, False
         if not reject:
             unknown.append("cena sprzedazy lokali w okolicy")
 
@@ -241,14 +252,14 @@ def assess(row: dict, ai, z: dict, plany: dict, today: date) -> dict:
 
     if reject:
         out["spelnia_prog"], out["powod"] = "nie", reject
-    elif profitable is False:
+    elif profitable is False and not fits_best:
         out["spelnia_prog"] = "nie"
         out["powod"] = f"cena powyzej maksymalnej ({priced_units} lokale)"
     elif profitable and not unknown:
         out["spelnia_prog"] = "tak"
     else:
         out["spelnia_prog"] = "do sprawdzenia"
-        out["powod"] = "brak danych: " + ", ".join(unknown)
+        out["powod"] = "do wyjasnienia: " + ", ".join(unknown)
     out["uwagi"] = "; ".join(notes)
     return out
 

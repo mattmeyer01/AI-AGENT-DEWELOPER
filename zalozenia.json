@@ -20,6 +20,9 @@
     "miński": 7018
   },
 
+  "_limit": "Gorny limit ceny sprzedazy z RCN. RCN nie odroznia mieszkan w blokach od lokali w blizniakach, wiec blisko miast mediana jest zawyzona.",
+  "cena_sprzedazy_m2_limit": 9000,
+
   "_selekcja": "Wstepna selekcja (co w ogole sprawdzac w RCN i czytac przez Claude): optymistyczna cena sprzedazy i zapas na negocjacje ceny dzialki.",
   "cena_sprzedazy_m2_do_selekcji": 9000,
   "zapas_negocjacyjny": 0.15
