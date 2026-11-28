@@ -1,0 +1,26 @@
+{
+  "_uwaga": "Liczby robocze z briefu inwestora (28.11.2026). Zmien je tutaj, gdy znasz dokladniejsze - kod ich nie powiela.",
+
+  "pow_lokalu_m2": 92.5,
+  "koszt_budowy_m2": 4000,
+  "koszt_budowy_m2_optym": 3500,
+  "pozostale_na_lokal": 40000,
+  "vat": 0.08,
+  "prog_zysku": 0.30,
+  "koszty_zakupu_gruntu": 0.025,
+
+  "min_szerokosc_m": 25,
+  "min_cena_ogloszenia": 20000,
+
+  "rcn_miesiecy": 24,
+  "rcn_min_transakcji_domow": 5,
+
+  "_cena_sprzedazy": "Cena sprzedazy lokalu brutto za m2, uzywana tylko tam, gdzie RCN ma w okolicy za malo transakcji. Powiat bez wpisu = brak wyceny.",
+  "cena_sprzedazy_m2_wg_powiatu": {
+    "miński": 7018
+  },
+
+  "_selekcja": "Wstepna selekcja (co w ogole sprawdzac w RCN i czytac przez Claude): optymistyczna cena sprzedazy i zapas na negocjacje ceny dzialki.",
+  "cena_sprzedazy_m2_do_selekcji": 9000,
+  "zapas_negocjacyjny": 0.15
+}

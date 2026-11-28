@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+analiza.db
+analiza.xlsx
+analiza.csv
+rcn.db
+dzialki.db
+raport.md

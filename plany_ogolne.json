@@ -1,0 +1,3 @@
+{
+  "_uwaga": "Czy gmina ma uchwalony plan ogolny: true / false. Wpisuj po sprawdzeniu w BIP gminy. Gmina bez wpisu = kolumna gmina_ma_plan_ogolny zostaje pusta (do sprawdzenia)."
+}
